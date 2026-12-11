@@ -13,23 +13,24 @@ def main():
     total = 0
     taken = 0
     need = n - 1
+    par, siz = parent, size
     for w, u, v in edges:
         if u == v:
             continue
         ru = u
-        while parent[ru] != ru:
-            parent[ru] = parent[parent[ru]]
-            ru = parent[ru]
+        while par[ru] != ru:
+            par[ru] = parent[par[ru]]
+            ru = par[ru]
         rv = v
-        while parent[rv] != rv:
-            parent[rv] = parent[parent[rv]]
-            rv = parent[rv]
+        while par[rv] != rv:
+            par[rv] = parent[par[rv]]
+            rv = par[rv]
         if ru == rv:
             continue
-        if size[ru] < size[rv]:
+        if siz[ru] < siz[rv]:
             ru, rv = rv, ru
-        parent[rv] = ru
-        size[ru] += size[rv]
+        par[rv] = ru
+        siz[ru] += siz[rv]
         total += w
         taken += 1
         if taken == need:
